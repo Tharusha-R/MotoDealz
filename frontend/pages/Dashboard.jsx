@@ -1,10 +1,17 @@
 import React from 'react'
 import SellerDashboard from '../components/sellerDashboard'
 import BuyerDashboard from '../components/buyerDashboard'
+import { useState,useEffect } from 'react'
 
 const Dashboard = () => {
 
-    const role = localStorage.getItem("role");
+    const [role, setRole] = useState();
+
+    useEffect(() => {
+    const savedRole = localStorage.getItem("role");
+    if (savedRole) setRole(savedRole);
+    }, []);
+
 
     if (role === "Seller") {
 

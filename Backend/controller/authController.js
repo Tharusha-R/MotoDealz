@@ -37,12 +37,12 @@ exports.login = async(req, res) =>{
             httpOnly: true,
             secure: process.env.NODE_ENV === "production",
             sameSite: "strict",
-            maxAge: 2 * 60 * 1000,
+            maxAge: 15 * 60 * 1000,
             path: "/",
         });
 
         
-        res.status(200).send({data: token, message: "Logged in Successfully"})
+        res.status(200).send({data: token,role: user.role, message: "Logged in Successfully"})
 
 
     }catch(error){
@@ -83,7 +83,7 @@ exports.refreshToken =  async (req, res) => {
             httpOnly: true,
             secure: process.env.NODE_ENV === "production",
             sameSite: "strict",
-            maxAge: 2 * 60 * 1000,
+            maxAge: 15 * 60 * 1000,
             path: "/",
         });
 

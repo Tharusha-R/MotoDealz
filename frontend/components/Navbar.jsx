@@ -8,7 +8,6 @@ const Navbar = ({ isLoggedIn, onLogout }) => {
   const [isOpen, setIsOpen] = useState(false);
   const navigate = useNavigate();
 
-  console.log(isOpen);
 
   return (
     <div className="fixed top-0 left-0 z-50 w-full flex  items-center justify-center md:justify-between px-2 md:px-2 py-5 gap-4   ">

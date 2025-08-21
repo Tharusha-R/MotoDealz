@@ -1,6 +1,6 @@
 import React from 'react'
-import SignUp from '../components/signup'
-import Login from '../components/login'
+import SignUp from '../pages/signup'
+import Login from '../pages/login'
 import Home from '../pages/Home'
 import AboutUs from '../pages/AboutUs'
 import ContactUs from '../pages/ContactUs'
@@ -11,8 +11,8 @@ import { useEffect } from 'react'
 import axios from 'axios'
 import InactivityHandler from '../components/inActiveHandler'
 import { Toaster } from "react-hot-toast";
-import RoleSelect from '../components/RoleSelect'
 import Dashboard from '../pages/Dashboard'
+import RoleSelect from '../components/RoleSelect'
 
 
 const App = () => {
@@ -52,12 +52,12 @@ const handleLogout = async () => {
 
       <Routes>
         <Route path='/' element={<Home/>} />
-        <Route path='roleselect' element={<RoleSelect/>}/>
+        <Route path='/roleselect' element={<RoleSelect/>}/>
         <Route path='/signUp' element={<SignUp/>} />
-        <Route path='/login' element={<Login setIsLoggedIn={setIsLoggedIn} />} />
+        <Route path='/login' element={<Login setIsLoggedIn={setIsLoggedIn} />}/>
         <Route path='/about' element={<AboutUs/>}/>
         <Route path='/contact' element={<ContactUs/>}/>
-        <Route path='/dashboard' element={<Dashboard/>}/>
+        <Route path='/dashboard' element={<Dashboard/>} />
 
       </Routes>
 

@@ -18,7 +18,7 @@ userSchema.methods.generateAuthToken = function() {
     const maxExpiry = now + 24 * 60 * 60;
     const token = jwt.sign({_id:this._id, maxExpiry}, 
         process.env.JWTPRIVATEKEY,
-        {expiresIn:"2m"});
+        {expiresIn:"15m"});
     return token;
 };
 

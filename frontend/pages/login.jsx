@@ -3,17 +3,15 @@ import {Link, useNavigate} from 'react-router-dom'
 import axios from 'axios'
 import { useState } from 'react'
 
-const LogIn = ({ setIsLoggedIn }) => {
-    
+const logIn = ({ setIsLoggedIn }) => {
+
     const [data,setData] = useState({
         email: "",
-        password: "",
-
+        password: ""
     })
 
+    const [error, setError] = useState("");
     const navigate = useNavigate();
-
-    const [error, setError] = useState("")
 
     const handleChange = ({currentTarget:input})=>{
         setData({...data,[input.name]: input.value})
@@ -23,11 +21,13 @@ const LogIn = ({ setIsLoggedIn }) => {
         e.preventDefault();
         try {
             const url = "http://localhost:5000/api/auth";
-            const{data: res} = await axios.post(url, data, {withCredentials:true});
-            localStorage.setItem("role", res.user.role);
-             setIsLoggedIn(true);
+            const res = await axios.post(url, data, { withCredentials: true });
+
+            localStorage.setItem("role", res.data.role);
+            setIsLoggedIn(true);
             navigate("/");
-            
+
+           
         } catch (error) {
             if(error.response && 
                 error.response.status >= 400 &&
@@ -89,4 +89,4 @@ const LogIn = ({ setIsLoggedIn }) => {
   )
 }
 
-export default LogIn;
+export default logIn;

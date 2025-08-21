@@ -1,8 +1,8 @@
 import React, { useState } from 'react'
-import SellerOverview from './sellerOverview';
-import AddVehicle from './addVehicle';
-import MyListing from './myListing';
-import Profile from './profile';
+import SellerOverview from './seller/sellerOverview';
+import AddVehicle from './seller/addVehicle';
+import MyListing from './seller/myListing';
+import Profile from './seller/profile';
 
 const sellerDashboard = () => {
     const [activePage, setActivePage] = useState("overview");

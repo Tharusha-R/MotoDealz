@@ -1,8 +1,8 @@
 import React, { useState } from 'react';
-import BuyerOverview from './BuyerOverview';
-import SavedVehicle  from './savedVehicles';
-import BuyerInquiries from './BuyerInquiries';
-import Messages from './Messages';
+import BuyerOverview from './buyer/BuyerOverview';
+import SavedVehicle  from './buyer/savedVehicles';
+import BuyerInquiries from './buyer/BuyerInquiries';
+import Messages from './buyer/Messages';
 
 
 const buyerDashboard = () => {
