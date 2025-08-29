@@ -22,8 +22,6 @@ const logIn = ({ setIsLoggedIn }) => {
         try {
             const url = "http://localhost:5000/api/auth";
             const res = await axios.post(url, data, { withCredentials: true });
-
-            localStorage.setItem("role", res.data.role);
             setIsLoggedIn(true);
             navigate("/");
 

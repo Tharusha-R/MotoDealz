@@ -13,6 +13,7 @@ import InactivityHandler from '../components/inActiveHandler'
 import { Toaster } from "react-hot-toast";
 import Dashboard from '../pages/Dashboard'
 import RoleSelect from '../components/RoleSelect'
+import Footer from '../components/footer'
 
 
 const App = () => {
@@ -60,6 +61,10 @@ const handleLogout = async () => {
         <Route path='/dashboard' element={<Dashboard/>} />
 
       </Routes>
+
+      <Footer/>
+
+      
 
    </> 
   )

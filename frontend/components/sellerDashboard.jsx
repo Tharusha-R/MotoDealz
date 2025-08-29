@@ -27,30 +27,30 @@ const sellerDashboard = () => {
     }
 
   return (
-    <div className='flex'>
+    <div className='flex mt-28'>
 
-        <div className='w-1/4 bg-gray-100 h-screen p-4'>
+        <div className='w-1/4 bg-gray-400 h-screen p-4'>
          <h2 className='text-lg font-bold mb-4'>Seller Dashboard</h2>
 
          <button
          onClick={()=> setActivePage("overview")}
-         className='block w-full text-left py-2 hover:bg-gray-200'
+         className='block w-full text-left py-2 px-2 rounded-lg hover:bg-gray-200'
          >Overview</button>
          
          <button
          onClick={()=> setActivePage("add")}
-         className='block w-full text-left py-2 hover:bg-gray-200'
+         className='block w-full text-left py-2 px-2 rounded-lg hover:bg-gray-200'
          >Add Vehicle</button>
 
          <button
          onClick={()=> setActivePage("listing")}
-         className='block w-full text-left py-2 hover:bg-gray-200'
+         className='block w-full text-left py-2 px-2 rounded-lg hover:bg-gray-200'
          >My Listings</button>
 
 
          <button
          onClick={()=> setActivePage("profile")}
-         className='block w-full text-left py-2 hover:bg-gray-200'
+         className='block w-full text-left py-2 px-2 rounded-lg hover:bg-gray-200'
          >Profile</button>
 
         </div>
