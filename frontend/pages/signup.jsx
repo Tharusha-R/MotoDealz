@@ -50,12 +50,12 @@ const signup = () => {
     }
 
   return (
-    <div className=' flex items-center justify-center mt-22 px-8 py-8'>
-        <div className='border-2 w-fit'>
+    <div className=' flex items-center justify-center mt-42 px-8 py-8'>
+        <div className='border-2 w-fit py-4'>
             <div className=' flex flex-row gap-8 items-center justify-center mt-3'>
                 <h1>Welcome Back</h1>
                 <Link to= "/login">
-                  <button>
+                  <button className='text-green-800 font-medium'>
                     Sign In
                   </button>
                 
@@ -64,7 +64,7 @@ const signup = () => {
             <div className=' px-8 py-8 '>
                 <form className='py-4 gap-4 w-80 '
                 onSubmit={handleSubmit}>
-                    <h1>Create Account</h1>
+                    <h1 className='mb-4 text-center font-medium text-lg'>Create Account</h1>
 
                     <input
                       type='text'
@@ -73,7 +73,7 @@ const signup = () => {
                       onChange={handleChange}
                       value={data.firstName}
                       required
-                      className='py-4'
+                      className='py-2 border w-full bg-gray-400 mb-4 rounded-lg px-2'
                     />
 
                     <input
@@ -83,7 +83,7 @@ const signup = () => {
                       onChange={handleChange}
                       value={data.lastName}
                       required
-                      className='py-4'
+                      className='py-2 border w-full bg-gray-400 mb-4 rounded-lg px-2'
                     />
 
                                         <input
@@ -93,7 +93,7 @@ const signup = () => {
                       onChange={handleChange}
                       value={data.phone}
                       required
-                      className='py-4'
+                      className='py-2 border w-full bg-gray-400 mb-4 rounded-lg px-2'
                     />
 
           
@@ -104,7 +104,7 @@ const signup = () => {
                       onChange={handleChange}
                       value={data.email}
                       required
-                      className='py-4'
+                      className='py-2 border w-full bg-gray-400 mb-4 rounded-lg px-2'
                     />
 
                      <input
@@ -114,14 +114,18 @@ const signup = () => {
                       onChange={handleChange}
                       value={data.password}
                       required
-                      className='py-4'
+                      className='py-2 border w-full bg-gray-400 mb-4 rounded-lg px-2'
                     />
                     {error && <div>{error}</div>}
+
+                    <div className=' flex items-center justify-center'>
                     <button 
-                    className=' border-2 px-4 py-1 rounded-full bg-red-500 text-white'
+                    className=' border-2 px-4 w-30 py-1 rounded-full bg-red-500 text-white'
                     type='Submit'>
                         Sign Up
                     </button>
+                    </div>
+
                 </form>
             </div>
         </div>

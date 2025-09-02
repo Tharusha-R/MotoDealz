@@ -38,12 +38,12 @@ const logIn = ({ setIsLoggedIn }) => {
     }
 
   return (
-    <div className=' flex items-center justify-center mt-22 px-8 py-8'>
-        <div className='border-2 w-fit'>
+    <div className=' flex items-center justify-center mt-42 px-8 py-8 '>
+        <div className='border-2 w-fit py-4 '>
             <div className=' px-8 py-8 '>
                 <form className='py-4 gap-4 w-80 '
                 onSubmit={handleSubmit}>
-                    <h1>Login to your Account</h1>
+                    <h1 className='mb-6 text-center text-lg font-medium'>Login to your Account</h1>
                     
                      <input
                       type='email'
@@ -52,7 +52,7 @@ const logIn = ({ setIsLoggedIn }) => {
                       onChange={handleChange}
                       value={data.email}
                       required
-                      className='py-4'
+                      className='py-2 border w-full bg-gray-400 mb-4 rounded-lg px-2'
                     />
 
                      <input
@@ -62,21 +62,24 @@ const logIn = ({ setIsLoggedIn }) => {
                       onChange={handleChange}
                       value={data.password}
                       required
-                      className='py-4'
+                      className='py-2 border w-full bg-gray-400 rounded-lg px-2'
                     />
                     {error && <div>{error}</div>}
-
+               
+                  <div className='flex items-center justify-center mt-6'>
                     <button 
-                    className=' border-2 px-4 py-1 rounded-full bg-red-500 text-white'
+                    className=' border-2 px-4 py-1 text-lg w-30 rounded-full bg-red-500 text-white'
                     type='Submit'>
                        Log In
                     </button>
+
+                  </div>    
                 </form>
             </div>
             <div className='flex flex-row gap-8 items-center justify-center mt-3'>
                 <h1>New Here</h1>
-                <Link to= "/signUp">
-                  <button>
+                <Link to= "/roleselect">
+                  <button className=' font-medium text-green-800'>
                     Sign Up
                   </button>
                 

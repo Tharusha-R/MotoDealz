@@ -35,23 +35,27 @@ const buyerDashboard = () => {
 
          <button
          onClick={()=> setActivePage("overview")}
-         className='block w-full text-left py-2 px-2 rounded-lg hover:bg-gray-200'
+         className={`block w-full text-left py-2 px-2 rounded-lg hover:bg-gray-200 hover:text-black 
+        ${activePage === "overview" ? "bg-gray-500 text-white" : " " }`}
          >Overview</button>
          
          <button
          onClick={()=> setActivePage("saved")}
-         className='block w-full text-left py-2 px-2 rounded-lg hover:bg-gray-200'
+         className={`block w-full text-left py-2 px-2 rounded-lg hover:bg-gray-200 hover:text-black 
+        ${activePage === "saved" ? "bg-gray-500 text-white" : " " }`}
          >Saved Vehicle</button>
 
          <button
          onClick={()=> setActivePage("inquiries")}
-         className='block w-full text-left py-2 px-2 rounded-lg hover:bg-gray-200'
+         className={`block w-full text-left py-2 px-2 rounded-lg hover:bg-gray-200 hover:text-black 
+        ${activePage === "inquiries" ? "bg-gray-500 text-white" : " " }`}
          >My Inquiries</button>
 
 
          <button
          onClick={()=> setActivePage("messages")}
-         className='block w-full text-left py-2 px-2 rounded-lg hover:bg-gray-200'
+         className={`block w-full text-left py-2 px-2 rounded-lg hover:bg-gray-200 hover:text-black 
+        ${activePage === "messages" ? "bg-gray-500 text-white" : " " }`}
          >Messages</button>
 
         </div>

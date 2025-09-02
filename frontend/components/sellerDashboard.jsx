@@ -34,23 +34,27 @@ const sellerDashboard = () => {
 
          <button
          onClick={()=> setActivePage("overview")}
-         className='block w-full text-left py-2 px-2 rounded-lg hover:bg-gray-200'
+         className={`block w-full text-left py-2 px-2 rounded-lg hover:bg-gray-200 hover:text-black 
+        ${activePage === "overview" ? "bg-gray-500 text-white" : " " }`}
          >Overview</button>
          
          <button
          onClick={()=> setActivePage("add")}
-         className='block w-full text-left py-2 px-2 rounded-lg hover:bg-gray-200'
+         className={`block w-full text-left py-2 px-2 rounded-lg hover:bg-gray-200 hover:text-black 
+        ${activePage === "add" ? "bg-gray-500 text-white" : " " }`}
          >Add Vehicle</button>
 
          <button
          onClick={()=> setActivePage("listing")}
-         className='block w-full text-left py-2 px-2 rounded-lg hover:bg-gray-200'
+         className={`block w-full text-left py-2 px-2 rounded-lg hover:bg-gray-200 hover:text-black 
+        ${activePage === "listing" ? "bg-gray-500 text-white" : " " }`}
          >My Listings</button>
 
 
          <button
          onClick={()=> setActivePage("profile")}
-         className='block w-full text-left py-2 px-2 rounded-lg hover:bg-gray-200'
+         className={`block w-full text-left py-2 px-2 rounded-lg hover:bg-gray-200 hover:text-black 
+        ${activePage === "profile" ? "bg-gray-500 text-white" : " " }`}
          >Profile</button>
 
         </div>
