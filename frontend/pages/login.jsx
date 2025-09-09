@@ -24,7 +24,6 @@ const logIn = ({ setIsLoggedIn }) => {
             const res = await axios.post(url, data, { withCredentials: true });
             setIsLoggedIn(true);
             navigate("/");
-
            
         } catch (error) {
             if(error.response && 

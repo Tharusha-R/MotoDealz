@@ -1,14 +1,14 @@
-const {User} = require("../models/user");
-const jwt = require("jsonwebtoken");
+import {User} from "../models/user.js";
+import jwt from "jsonwebtoken";
 
 
-exports.authUser = async (req, res) => {
+export const authUser = async(req, res) => {
 
   const token = req.cookies.token;
   if (!token) return res.status(401).send({ message: "Not authenticated" });
 
   try {
-    const decoded = jwt.verify(token, process.env.JWTPRIVATEKEY);
+    const decoded =jwt.verify(token, process.env.JWTPRIVATEKEY);
 
     const user = await User.findById(decoded._id).select("-password");
     if (!user) return res.status(401).send({ message: "User not found" });
@@ -17,4 +17,4 @@ exports.authUser = async (req, res) => {
   } catch (err) {
     res.status(401).send({ message: "Invalid or expired token" });
   }
-};
+}

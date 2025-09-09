@@ -11,10 +11,11 @@ const Navbar = ({ isLoggedIn, onLogout }) => {
 
   return (
     <div className="fixed top-0 left-0 z-50 w-full flex  items-center justify-center md:justify-between px-2 md:px-2 
-    lg:px-10 py-4 gap-4 max-md:gap-2 backdrop-blur-md bg-white/20 text-gray-700  ">
+    lg:px-10 py-4 gap-4 max-md:gap-8 max-sm:gap-2 backdrop-blur-md bg-white/20 text-gray-700  ">
       
       <div className="max-md:pr-2 ">
-      <Link to="/">
+      <Link to="/" 
+      onClick={() => window.scrollTo(0, 0)}>
        <img src={logo} alt="logo" className="w-32 h-20  " />
       </Link>
       </div>
@@ -30,12 +31,13 @@ const Navbar = ({ isLoggedIn, onLogout }) => {
         <XIcon className='md:hidden absolute top-6 right-6 w-6 h-6 cursor-pointer' onClick={()=> setIsOpen(!isOpen)} />
 
         <Link onClick={()=> {scrollTo(0,0); setIsOpen(false)}} to='/'>Home</Link>
+        <Link onClick={()=> {scrollTo(0,0); setIsOpen(false)}} to='/allvehicle'>All Vehicles</Link>
         <Link onClick={()=> {scrollTo(0,0); setIsOpen(false)}} to='/about'>About Us</Link>
         <Link onClick={()=> {scrollTo(0,0); setIsOpen(false)}} to='/contact'>Contact Us</Link>
 
       </div>
   
-     <div className=" flex max-sm:hidden ">
+     <div className=" flex max-lg:hidden ">
 
       
         <SearchIcon />

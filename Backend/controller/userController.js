@@ -1,7 +1,7 @@
-const {User, validate} = require("../models/user");
-const bcrypt = require("bcrypt");
+import { User, validate } from "../models/user.js";
+import { genSalt, hash } from "bcrypt";
 
-exports.addUser = async(req,res)=>{
+export const addUser = async (req,res) =>{
     try{
         const{error} = validate(req.body);
         if(error)
@@ -11,8 +11,8 @@ exports.addUser = async(req,res)=>{
         if(user)
             return res.status(409).send({message: "User with given email already exist"});
 
-        const salt = await bcrypt.genSalt(Number(process.env.SALT));
-        const hashPassword = await bcrypt.hash(req.body.password, salt);
+        const salt = await genSalt(Number(process.env.SALT));
+        const hashPassword = await hash(req.body.password, salt);
 
         await new User({...req.body,password:hashPassword}).save();
         res.status(201).send({message: "User created successfully"})
@@ -21,4 +21,4 @@ exports.addUser = async(req,res)=>{
         res.status(500).send({message:"Internal server error"});
 
     }
-};
+}

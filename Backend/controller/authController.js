@@ -1,20 +1,20 @@
-const {User} = require("../models/user");
-const Joi = require("joi");
-const bcrypt = require("bcrypt")
-const jwt = require("jsonwebtoken");
+import { User } from "../models/user.js"; 
+import Joi from "joi";
+import { compare } from "bcrypt";
+import jwt from "jsonwebtoken";
 
 
-const validate = (data)=>{
-    const Schema = Joi.object({
+const validate = (data) => {
+    const schema = Joi.object({
         email: Joi.string().email().required().label("Email"),
         password: Joi.string().required().label("Password")
     });
-    return Schema.validate(data);
-}
+    return schema.validate(data);
+};
 
 
 
-exports.login = async(req, res) =>{
+export const login = async(req, res) => {
     try{
         const{error} = validate(req.body);
         if(error)
@@ -24,7 +24,7 @@ exports.login = async(req, res) =>{
         if(!user)
             return res.status(400).send({message: "Invalid Email or Password"});
 
-        const validPassword = await bcrypt.compare(
+        const validPassword = await compare(
             req.body.password, user.password
         );
 
@@ -50,30 +50,26 @@ exports.login = async(req, res) =>{
 
     }
 
-};
+}
 
 
 
-
-exports.refreshToken =  async (req, res) => {
+export const refreshToken = async (req, res) => {
     try {
         const token = req.cookies.token;
         if(!token)
             return res.status(401).send({message: "No token provided"});
 
-        const decoded = jwt.verify(token, process.env.JWTPRIVATEKEY,{ignoreExpiration:true});
+        let decoded;
 
-        if(decoded.maxExpiry < Math.floor(Date.now() / 1000)){
-               res.clearCookie("token", {
-               httpOnly: true,
-               secure: process.env.NODE_ENV === "production",
-               sameSite: "strict",
-               path: "/",
-             });
-            return res.status(401).send({message: "Session Expired, please login again"});
+        try {
+        decoded = jwt.verify(token, process.env.JWTPRIVATEKEY);
+        } catch (err) {
+        return res.status(401).send({ message: "Token expired or invalid, please login again" });
         }
 
         const user = await User.findById(decoded._id);
+        
         if(!user)
             return res.status(401).send({message: "User not found"});
 
@@ -93,10 +89,10 @@ exports.refreshToken =  async (req, res) => {
         res.status(500).send({message: "Internal server error"});
         
     }
-};
+}
 
 
-exports.logout = async (req, res) => {
+export const logout = async(req, res) => {
     res.clearCookie("token", {
     httpOnly: true,
     secure: process.env.NODE_ENV === "production" ? true : false ,
@@ -104,7 +100,7 @@ exports.logout = async (req, res) => {
     path: "/",
   });
   res.status(200).send({ message: "Logged out successfully" });
-};
+}
 
 
 

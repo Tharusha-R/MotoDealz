@@ -28,9 +28,9 @@ const buyerDashboard = () => {
     }
 
   return (
-    <div className='flex mt-28'>
+    <div className='flex flex-col md:flex-row mt-28'>
 
-        <div className='w-1/4 bg-gray-400 h-screen p-4'>
+        <div className='w-full md:h-screen md:w-1/4 bg-gray-400 p-4 flex md:flex-col flex-wrap'>
          <h2 className='text-lg font-bold mb-4'>Buyer Dashboard</h2>
 
          <button

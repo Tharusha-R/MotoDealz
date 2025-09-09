@@ -14,6 +14,8 @@ import { Toaster } from "react-hot-toast";
 import Dashboard from '../pages/Dashboard'
 import RoleSelect from '../components/RoleSelect'
 import Footer from '../components/footer'
+import AllVehicles from '../pages/AllVehicles'
+import VehicleDetails from '../pages/VehicleDetails'
 
 
 const App = () => {
@@ -46,7 +48,7 @@ const handleLogout = async () => {
 
   return (
     <>
-      <Toaster position="top-center" /> 
+      <Toaster position="top-center" reverseOrder={false} /> 
       
       {isLoggedIn && <InactivityHandler onLogout={handleLogout} />}
       <Navbar isLoggedIn={isLoggedIn} onLogout={handleLogout} />
@@ -56,9 +58,11 @@ const handleLogout = async () => {
         <Route path='/roleselect' element={<RoleSelect/>}/>
         <Route path='/signUp' element={<SignUp/>} />
         <Route path='/login' element={<Login setIsLoggedIn={setIsLoggedIn} />}/>
+        <Route path='/allvehicle' element={<AllVehicles/>}/>
         <Route path='/about' element={<AboutUs/>}/>
         <Route path='/contact' element={<ContactUs/>}/>
         <Route path='/dashboard' element={<Dashboard/>} />
+         <Route path='/vehicle' element={<VehicleDetails/>}/>
 
       </Routes>
 

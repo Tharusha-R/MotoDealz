@@ -1,7 +1,9 @@
-const router = require("express").Router();
-const userController = require("../controller/userController");
+import express from "express";
+import { addUser } from "../controller/userController.js";
 
-router.post("/", userController.addUser);
+const router = express.Router();
+
+router.post("/", addUser);
 
 
-module.exports = router;
+export default router;

@@ -1,16 +1,15 @@
-const mongoose = require("mongoose");
+import { connect } from "mongoose";
 
-module.exports = () => {
+export default async () => {
   const connectionParams = {
     useNewUrlParser: true,
     useUnifiedTopology: true,
   };
-  try {
-    mongoose.connect(process.env.DBURL,connectionParams);
-    console.log("Connected to database Succesfully");  
-  } catch (error) {
-    console.log(error);
-    console.log("could not connect to databse");
-  }
 
+  try {
+    await connect(process.env.DBURL, connectionParams); // ✅ await the promise
+    console.log("Connected to database successfully");  
+  } catch (error) {
+    console.error("Could not connect to database:", error);
+  }
 };

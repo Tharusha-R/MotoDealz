@@ -7,8 +7,8 @@ const InactivityHandler = ({ onLogout }) => {
   const refreshRef = useRef(null);
 
   useEffect(() => {
-    const INACTIVITY_LIMIT = 2 * 60 * 1000; // 15 minutes
-    const REFRESH_INTERVAL = 1 * 60 * 1000; // 14 minutes
+    const INACTIVITY_LIMIT = 15 * 60 * 1000; // 15 minutes
+    const REFRESH_INTERVAL = 14 * 60 * 1000; // 14 minutes
 
 
      const handleInactivity =  () => {
