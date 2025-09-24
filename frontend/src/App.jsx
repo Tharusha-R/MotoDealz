@@ -16,6 +16,7 @@ import RoleSelect from '../components/RoleSelect'
 import Footer from '../components/footer'
 import AllVehicles from '../pages/AllVehicles'
 import VehicleDetails from '../pages/VehicleDetails'
+import EditVehicle from '../components/seller/EditVehicle'
 
 
 const App = () => {
@@ -62,7 +63,9 @@ const handleLogout = async () => {
         <Route path='/about' element={<AboutUs/>}/>
         <Route path='/contact' element={<ContactUs/>}/>
         <Route path='/dashboard' element={<Dashboard/>} />
-         <Route path='/vehicle' element={<VehicleDetails/>}/>
+        <Route path="/vehicle/:id" element={<VehicleDetails/>}/>
+        <Route path='/vehicle/edit/:id' element={<EditVehicle/>} />
+
 
       </Routes>
 

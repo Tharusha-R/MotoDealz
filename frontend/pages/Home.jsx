@@ -6,6 +6,7 @@ import { motion, useScroll, useTransform } from 'framer-motion';
 import { useEffect } from 'react';
 import axios from 'axios';
 import { useNavigate } from 'react-router-dom';
+import VehicleCard from "../components/vehicleCard";
 
 
 const Home = () => {
@@ -67,11 +68,13 @@ const Home = () => {
          <h1 className=' text-5xl md:text-[70px] md:leading-18 font-semibold max-w-180'>The Marketplace <br/> for Buying and Selling Vehicles</h1>
          <p className='max-w-md p-6 max-sm:p-2 rounded-3xl font-medium backdrop-blur-md bg-white/20 text-gray-700 '>MotoDealz makes it easy to find your next car, bike, or van, or sell your
            vehicle quickly and securely. Browse thousands of listings, compare prices, and connect directly with trusted buyers 
-           and sellers—all in one place.</p>
+           and sellers all in one place.</p>
 
-         <button className=' flex item center w-44 whitespace-nowrap text-sm px-6 py-3 gap-1 bg-red-500 hover:bg-red-700 transition rounded-full font-medium cursor-pointer  '>
+         <button 
+         onClick={()=> {navigate('/allvehicle'); scrollTo(0,0)}}
+         className=' flex item center w-44 whitespace-nowrap text-sm px-6 py-3 gap-1 bg-red-500 hover:bg-red-700 transition rounded-full font-medium cursor-pointer  '>
            Explore Vehicles
-           <ArrowRight className='w-5 h-5'/>
+           <ArrowRight  className='w-5 h-5'/>
          </button>  
 
       </motion.div>   
@@ -102,21 +105,11 @@ const Home = () => {
         ) : (
           
           vehicles.map((V) => (
-            <div
+            <VehicleCard
               key={V._id}
-              onClick={()=> navigate(`/vehicle/${V._id}`)}
-              className="flex flex-col justify-between p-3 bg-gray-500 rounded-2xl hover:-translate-y-1 transition duration-300 w-66">
-              <img
-                src={ V.photos && V.photos.length > 0
-                      ? `http://localhost:5000/${V.photos[0]}`
-                      : "/placeholder.jpg"}
-                alt={V.model || "Vehicle"}
-                className="rounded-lg h-52 w-full object-fill cursor-pointer"/>
-
-              <h3 className="mt-2 text-white font-semibold">{V.brand} {V.model}</h3>
-              <p className="text-gray-300">${V.price}</p>
-
-            </div>
+              vehicle={V}
+              onClick={() => navigate(`/vehicle/${V._id}`)}
+            />
           ))
         )}
       </div>

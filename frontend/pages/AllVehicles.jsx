@@ -1,11 +1,13 @@
 import { useState, useEffect } from 'react';
 import axios from 'axios';
 import { useNavigate } from 'react-router-dom';
+import VehicleCard from "../components/vehicleCard";
 
 const AllVehicles = () => {
 
 const [vehicles, setVehicles] = useState([]);
 const navigate =useNavigate();
+
 
   useEffect(()=>
     {
@@ -36,21 +38,11 @@ const navigate =useNavigate();
         ) : (
           
           vehicles.map((V) => (
-            <div
+            <VehicleCard
               key={V._id}
-              onClick={()=> navigate(`/vehicle/${V._id}`)}
-              className="flex flex-col justify-between p-3 bg-gray-500 rounded-2xl hover:-translate-y-1 transition duration-300 w-66">
-              <img
-                src={ V.photos && V.photos.length > 0
-                      ? `http://localhost:5000/${V.photos[0]}`
-                      : "/placeholder.jpg"}
-                alt={V.model || "Vehicle"}
-                className="rounded-lg h-52 w-full object-fill cursor-pointer"/>
-
-              <h3 className="mt-2 text-white font-semibold">{V.brand} {V.model}</h3>
-              <p className="text-gray-300">${V.price}</p>
-
-            </div>
+              vehicle={V}
+              onClick={() => navigate(`/vehicle/${V._id}`)}
+            />
           ))
         )}
       </div>

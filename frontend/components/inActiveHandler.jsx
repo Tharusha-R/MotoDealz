@@ -20,7 +20,8 @@ const InactivityHandler = ({ onLogout }) => {
             <button onClick={async ()=>{
               toast.dismiss(t.id);
               try {
-                await axios.post("http://localhost:5000/api/auth/logout", {}, { withCredentials: true });  
+                await axios.post("http://localhost:5000/api/auth/logout", {}, 
+                  { withCredentials: true });  
               } catch (error) {
                 console.error("Logout request failed:", err);
               }
@@ -67,7 +68,7 @@ const InactivityHandler = ({ onLogout }) => {
         );
       } catch (error) {
         console.error("Token refresh failed:", error);
-        logoutUser();
+        onLogout();
       }
     };
 

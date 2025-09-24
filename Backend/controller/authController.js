@@ -35,9 +35,9 @@ export const login = async(req, res) => {
 
         res.cookie("token", token,{
             httpOnly: true,
-            secure: process.env.NODE_ENV === "production",
-            sameSite: "strict",
-            maxAge: 15 * 60 * 1000,
+            secure:false,
+            sameSite: "lax",
+            maxAge:  7 * 24 * 60 * 60 * 1000,
             path: "/",
         });
 
@@ -78,8 +78,8 @@ export const refreshToken = async (req, res) => {
         res.cookie("token", newToken, {
             httpOnly: true,
             secure: process.env.NODE_ENV === "production",
-            sameSite: "strict",
-            maxAge: 15 * 60 * 1000,
+            sameSite: "lax",
+            maxAge:  7 * 24 * 60 * 60 * 1000,
             path: "/",
         });
 
@@ -95,8 +95,8 @@ export const refreshToken = async (req, res) => {
 export const logout = async(req, res) => {
     res.clearCookie("token", {
     httpOnly: true,
-    secure: process.env.NODE_ENV === "production" ? true : false ,
-    sameSite: "strict",
+    secure: false,
+    sameSite: "lax",
     path: "/",
   });
   res.status(200).send({ message: "Logged out successfully" });
