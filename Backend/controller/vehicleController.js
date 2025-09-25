@@ -7,7 +7,7 @@ export const addVehicle = async(req, res) => {
 
     const {brand, model, year,  price, description, vehicleType} = req.body;
 
-    const photos = req.files ? req.files.map(file => file.path.replace(/\\/g, "/")) : [];
+    const photos = req.files ? req.files.map((file) => `uploads/${file.filename}`) : [];
 
     const vehicle = new Vehicle({
         user:  req.userId,

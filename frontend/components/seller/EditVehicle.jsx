@@ -99,7 +99,6 @@ const EditVehicle = () => {
 
   return (
     <div className="max-w-3xl mx-auto p-6 mt-30 border-2 ">
-      <Toaster position="top-right" reverseOrder={false} /> {/* ✅ Toast container */}
 
       <h2 className="text-2xl font-bold mb-4">Edit Vehicle</h2>
 

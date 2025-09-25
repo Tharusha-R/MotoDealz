@@ -47,12 +47,13 @@ const VehicleDetail = () => {
   };
 
   return (
-    <div className="flex flex-col justify-center items-center gap-8 p-6 mt-30">
+    <div className="flex flex-col justify-center mx-auto items-center gap-8 p-6 mt-30 ">
       <div className="border-2 px-6 py-6 border-gray-500 rounded-lg">
 
+        <div className="flex justify-center items-center">
         {/* 🔹 Top: Auto-sliding photo carousel */}
         <div
-          className="relative w-120 h-80 overflow-hidden rounded-lg"
+          className=" relative  w-120 h-80 max-sm:w-80 max-sm:h-60  overflow-hidden rounded-lg"
           onMouseEnter={() => setIsHovered(true)}   // <-- pause on hover
           onMouseLeave={() => setIsHovered(false)}  // <-- resume on leave
         >
@@ -114,19 +115,19 @@ const VehicleDetail = () => {
             ))}
           </div>
         </div>
-
+       </div>
         {/* 🔹 Bottom: Vehicle details */}
         <motion.div
           initial={{ y: 50, opacity: 0 }}
           animate={{ y: 0, opacity: 1 }}
           transition={{ duration: 0.6 }}
-          className="flex-1 mr-40 mt-10"
+          className="flex-1 mr-10 mt-10"
         >
           <h1 className="text-3xl font-bold mb-4">
             {vehicle.brand} {vehicle.model} ({vehicle.year})
           </h1>
           <p className="text-xl font-semibold text-green-600 mb-4">${vehicle.price}</p>
-          <p className="text-gray-700 mb-4">{vehicle.description}</p>
+          <p className="text-gray-700 mb-4 whitespace-pre-line ">{vehicle.description}</p>
         </motion.div>
 
         {/* 🔹 Large photo modal */}

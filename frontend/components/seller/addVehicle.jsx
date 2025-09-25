@@ -54,11 +54,11 @@ const handlePhotoChange = (e) => {
         headers: { "Content-Type": "multipart/form-data"},
          withCredentials: true, 
       });
-      alert("✅ Vehicle added successfully!");
+       toast.success("Vehicle added successfully!");
       console.log(res.data);
     } catch (error) {
       console.error(error);
-      alert("❌ Error adding vehicle");
+        toast.error("Error adding vehicle: " + (error.response?.data?.message || error.message));
     }
   };
 
@@ -166,16 +166,31 @@ const handlePhotoChange = (e) => {
           />
         </label>
         </div>
-          {/* Preview */}
-          {formData.photos.length > 0 && (
-            <div className="flex gap-2 flex-wrap mt-2">
-              {formData.photos.map((photo, idx) => (
+           {/* Preview */}
+        {formData.photos.length > 0 && (
+          <div className="flex gap-2 flex-wrap mt-2">
+            {formData.photos.map((photo, idx) => (
+              <div key={idx} className="relative">
                 <img
-                  key={idx}
                   src={URL.createObjectURL(photo)}
                   alt="preview"
-                  className="w-24 h-24 object-cover rounded-lg border "
+                  className="w-24 h-24 object-cover rounded-lg border"
                 />
+
+              {/* Remove button */}
+              <button
+                  type="button"
+                  onClick={() =>
+                    setFormData((prev) => ({
+                      ...prev,
+                      photos: prev.photos.filter((_, i) => i !== idx),
+                    }))
+                  }
+                  className="absolute top-0 right-0 bg-red-600 text-white rounded-full w-6 h-6 flex items-center justify-center"
+                >
+                  ×
+             </button>
+            </div>
               ))}
             </div>
           )}
