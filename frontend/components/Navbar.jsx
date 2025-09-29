@@ -57,11 +57,11 @@ const Navbar = ({ isLoggedIn, onLogout }) => {
 
         <div className="flex items-center gap-2">
           <button
-            className="border-2 px-4 py-1 rounded-full bg-red-500 text-white whitespace-nowrap"
+            className="border-2 px-4 py-1 rounded-full bg-red-500 hover:bg-red-700 cursor-pointer text-white whitespace-nowrap"
             onClick={onLogout}>
             Log Out
           </button>
-          <button className="border-2 px-4 py-1 rounded-full bg-blue-500 text-white"
+          <button className="border-2 px-4 py-1 rounded-full bg-blue-500 hover:bg-blue-700 cursor-pointer text-white"
           onClick={() => navigate("/dashboard")}
           >
           Dashboard</button>

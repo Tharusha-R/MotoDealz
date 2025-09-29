@@ -2,7 +2,7 @@ import { useState, useEffect } from "react";
 import { useParams } from "react-router-dom";
 import axios from "axios";
 import { motion } from "framer-motion";
-import { ChevronLeft, ChevronRight } from "lucide-react";
+import { ChevronLeft, ChevronRight, MessageCircle } from "lucide-react";
 
 const VehicleDetail = () => {
   const { id } = useParams();
@@ -48,7 +48,7 @@ const VehicleDetail = () => {
 
   return (
     <div className="flex flex-col justify-center mx-auto items-center gap-8 p-6 mt-30 ">
-      <div className="border-2 px-6 py-6 border-gray-500 rounded-lg">
+      <div className="relative border-2 px-6 py-6 border-gray-500 rounded-lg">
 
         <div className="flex justify-center items-center">
         {/* 🔹 Top: Auto-sliding photo carousel */}
@@ -128,6 +128,7 @@ const VehicleDetail = () => {
           </h1>
           <p className="text-xl font-semibold text-green-600 mb-4">${vehicle.price}</p>
           <p className="text-gray-700 mb-4 whitespace-pre-line ">{vehicle.description}</p>
+          
         </motion.div>
 
         {/* 🔹 Large photo modal */}
@@ -143,7 +144,18 @@ const VehicleDetail = () => {
             />
           </div>
         )}
+
+          {/* 🔹 Message Icon inside the border */}
+        <button
+          onClick={() => alert("Open chat here")}
+          className="absolute bottom-4 right-4 bg-green-600 hover:bg-green-700 text-white p-3 rounded-full shadow-md cursor-pointer"
+        >
+          <MessageCircle size={22} />
+        </button>
+
       </div>
+
+
     </div>
   );
 };

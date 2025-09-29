@@ -1,11 +1,11 @@
 import express from "express";
 import { addSavedVehicle, removeSavedVehicle, getMySavedVehicles } from "../controller/savedVehicleContoller.js";
-import authUserMiddleware from "../middleware/authUserMiddleware.js";
+import {authUserAndId} from "../middleware/authUserMiddleware.js";
 
 const router = express.Router();
 
-router.post("/", authUserMiddleware, addSavedVehicle);         // POST /api/saved
-router.delete("/:vehicleId", authUserMiddleware, removeSavedVehicle); // DELETE /api/saved/:vehicleId
-router.get("/my", authUserMiddleware, getMySavedVehicles);     // GET /api/saved/my
+router.post("/", authUserAndId, addSavedVehicle);         // POST /api/saved
+router.delete("/:vehicleId", authUserAndId, removeSavedVehicle); // DELETE /api/saved/:vehicleId
+router.get("/my", authUserAndId, getMySavedVehicles);     // GET /api/saved/my
 
 export default router;
